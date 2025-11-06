@@ -1,19 +1,11 @@
-import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Shimmer from "./Shimmer";
+import useRestaurantMenu from "../utils/useRestaurantMenu";
 
 function ProductInfo() {
-  const [productInfos, setProductInfo] = useState(null);
   const { pid } = useParams();
-  const fetchProductInfo = async () => {
-    const data = await fetch("https://dummyjson.com/products/" + pid);
-    const json = await data.json();
-    setProductInfo(json);
-  };
+  const productInfos = useRestaurantMenu(pid);
 
-  useEffect(() => {
-    fetchProductInfo();
-  }, []);
   if (!productInfos) {
     return <Shimmer />;
   }
